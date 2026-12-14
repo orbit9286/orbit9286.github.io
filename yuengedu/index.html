@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅女阁_阅女阁女性成长社区_阅女阁女性生活方式</title>
+<meta name="description" content="阅女阁是面向都市女性的成长与生活方式品牌，提供穿搭、护肤、阅读、职场与情绪管理精选内容，陪伴每一位女性优雅而坚韧地生活。">
+<meta name="keywords" content="阅女阁,女性成长社区,女性生活方式,女性阅读,都市女性">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#7b2d52;
+  --brand-2:#b3457a;
+  --brand-soft:#f7e8ef;
+  --accent:#d9a441;
+  --ink:#2c2233;
+  --ink-2:#5a4d63;
+  --line:#e7dbe4;
+  --bg:#fbf7fa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(91,45,80,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(251,247,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:.12em;color:var(--brand);white-space:nowrap}
+.logo span{color:var(--accent)}
+nav.mainnav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+nav.mainnav a{font-size:.95rem;color:var(--ink-2);padding:.35rem 0;position:relative;transition:color .2s}
+nav.mainnav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--brand-2);transition:width .25s}
+nav.mainnav a:hover,nav.mainnav a:focus-visible{color:var(--brand)}
+nav.mainnav a:hover::after,nav.mainnav a:focus-visible::after{width:100%}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:42px;cursor:pointer;color:var(--brand);font-size:1.3rem;
+}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#f9edf4 0%,#f3e6ef 45%,#efe3e7 100%);
+  padding:4.5rem 0 4rem;
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.28em;color:var(--brand-2);border:1px solid var(--brand-2);border-radius:99px;padding:.2rem .9rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.25;margin:.2rem 0 1rem;color:var(--brand)}
+.hero p.lead{font-size:1.05rem;color:var(--ink-2);margin:0 0 1.8rem;max-width:34em}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.75rem 1.7rem;border-radius:99px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(179,69,122,.32)}
+.btn-ghost{border-color:var(--brand);color:var(--brand);background:transparent}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.hero-figure{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(1.2deg);transition:transform .4s}
+.hero-figure:hover{transform:rotate(0deg) scale(1.015)}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--ink-2)}
+
+/* Sections */
+section{padding:4.2rem 0}
+.sec-head{max-width:44em;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(1.5rem,2.6vw,2.05rem);margin:0 0 .6rem;color:var(--brand)}
+.sec-head p{margin:0;color:var(--ink-2)}
+.sec-tag{font-size:.78rem;letter-spacing:.24em;color:var(--accent);font-weight:700;display:block;margin-bottom:.4rem}
+
+/* Filter */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:99px;
+  padding:.42rem 1.1rem;font-size:.88rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{margin-left:auto;position:relative}
+.search-box input{
+  border:1px solid var(--line);border-radius:99px;padding:.55rem 2.5rem .55rem 1.1rem;
+  font-size:.9rem;width:min(240px,60vw);background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#a998a6}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--ink-2);background:#fff;border-radius:var(--radius);border:1px dashed var(--line)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 2px 10px rgba(91,45,80,.07);transition:transform .28s,box-shadow .28s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#eadfe6}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-badge{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(123,45,82,.88);color:#fff;
+  font-size:.72rem;padding:.2rem .7rem;border-radius:99px;letter-spacing:.05em;
+}
+.card-body{padding:1.1rem 1.15rem 1rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.08rem;margin:0 0 .5rem;line-height:1.45;color:var(--ink)}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0 0 1rem;flex:1}
+.card-foot{display:flex;align-items:center;gap:.9rem;border-top:1px solid var(--line);padding-top:.75rem;font-size:.82rem;color:var(--ink-2)}
+.act{
+  display:inline-flex;align-items:center;gap:.3rem;background:none;border:none;cursor:pointer;
+  color:var(--ink-2);font-size:.82rem;padding:.2rem .35rem;border-radius:8px;transition:color .2s,background .2s;
+}
+.act:hover{color:var(--brand);background:var(--brand-soft)}
+.act.liked{color:var(--brand-2);font-weight:700}
+.act.saved{color:var(--accent);font-weight:700}
+.spacer{flex:1}
+
+/* Feature strip */
+.feature-strip{
+  background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding:2.6rem 0}
+.feature{text-align:left;transition:transform .25s}
+.feature:hover{transform:translateY(-4px)}
+.feature .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.3rem;margin-bottom:.8rem;
+}
+.feature h3{font-size:1.02rem;margin:0 0 .35rem}
+.feature p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* Split section */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.5rem,2.4vw,2rem);color:var(--brand);margin:.4rem 0 1rem}
+.split p{color:var(--ink-2)}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0}
+.checklist li{position:relative;padding-left:1.9rem;margin-bottom:.7rem;color:var(--ink-2);font-size:.95rem}
+.checklist li::before{
+  content:"✦";position:absolute;left:0;top:0;color:var(--accent);font-size:.9rem;
+}
+
+/* Timeline / columns */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.col-card{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:0 2px 10px rgba(91,45,80,.06);transition:transform .25s}
+.col-card:hover{transform:translateY(-5px)}
+.col-card .num{font-size:2.2rem;font-weight:800;color:var(--brand-soft);line-height:1;margin-bottom:.4rem}
+.col-card h3{margin:0 0 .6rem;font-size:1.08rem;color:var(--brand)}
+.col-card p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* FAQ */
+.faq-list{display:grid;gap:.9rem;max-width:56rem}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.2rem;
+  transition:box-shadow .25s,border-color .25s;
+}
+details.faq[open]{box-shadow:var(--shadow);border-color:#e0c8d8}
+details.faq summary{
+  cursor:pointer;padding:1rem 0;font-weight:600;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--brand-2);font-size:1.1rem;transition:transform .25s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin:0 0 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,#7b2d52,#a83f74 55%,#c9628f);
+  color:#fff;border-radius:26px;padding:3rem 2rem;text-align:center;
+  box-shadow:0 14px 40px rgba(123,45,82,.28);
+}
+.cta h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .7rem}
+.cta p{margin:0 auto 1.6rem;max-width:36em;color:#f6e3ee;font-size:.98rem}
+
+/* Footer */
+footer.site{background:#2c2233;color:#d8cdd6;padding:3.2rem 0 1.6rem;margin-top:3rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .9rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin-bottom:.55rem;font-size:.88rem}
+footer.site a:hover{color:var(--accent)}
+.foot-brand p{font-size:.88rem;color:#b9abb6;max-width:26em}
+.copyright{
+  margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.8rem;color:#9d8f9c;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Toast & backtop */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#2c2233;color:#fff;padding:.7rem 1.4rem;border-radius:99px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:80;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:3.4rem 0 3rem}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.mainnav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;box-shadow:var(--shadow);
+  }
+  nav.mainnav.open{max-height:420px}
+  nav.mainnav ul{flex-direction:column;gap:0;padding:.5rem 5vw 1rem}
+  nav.mainnav li{border-bottom:1px solid var(--line)}
+  nav.mainnav li:last-child{border-bottom:none}
+  nav.mainnav a{display:block;padding:.85rem 0}
+  .hero-grid,.split{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{transform:none}
+  .cols{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr;gap:1.2rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  section{padding:3rem 0}
+  .cta{padding:2.4rem 1.4rem;border-radius:20px}
+}
+@media (max-width:480px){
+  .hero-stats{gap:1.4rem}
+  .card-foot{flex-wrap:wrap;gap:.5rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="阅女阁首页">阅女<span>阁</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于阅女阁</a></li>
+        <li><a href="#columns">精选专栏</a></li>
+        <li><a href="#lifestyle">生活方式</a></li>
+        <li><a href="#reading">阅读书单</a></li>
+        <li><a href="#growth">成长计划</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">女性成长 · 生活方式</span>
+        <h1>阅女阁：读懂她的审美、韧性与从容人生</h1>
+        <p class="lead">阅女阁是一个面向都市女性的成长与生活方式内容平台。我们相信，每一次阅读、每一次精心的穿搭、每一个清醒的选择，都是女性自我塑造的痕迹。这里汇聚穿搭美学、护肤心得、职场进阶与情绪管理，陪你成为更笃定的自己。</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#columns">浏览精选专栏</a>
+          <a class="btn btn-ghost" href="#growth">加入成长计划</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>128+</strong><span>原创专栏主题</span></div>
+          <div><strong>36万</strong><span>女性读者陪伴</span></div>
+          <div><strong>9年</strong><span>持续内容沉淀</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="阅女阁女性生活方式主题：一位都市女性在窗边安静阅读，展现从容优雅的日常状态" width="900" height="620" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- About / Brand intro -->
+  <section id="about">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="sec-tag">ABOUT</span>
+          <h2>关于阅女阁：一个温柔的自我成长坐标</h2>
+          <p>阅女阁的成立源于一句朴素的想法——女性值得被认真阅读，也值得认真阅读世界。我们把"阅"理解为阅读、阅历与阅己：阅读给予知识，阅历给予判断，阅己给予清醒。三者合在一起，构成了阅女阁内容体系的主心骨。</p>
+          <p>我们不贩卖焦虑，也不制造单一的审美标准。这里的每一篇文章，都希望回答一个具体的问题：一周的衣橱怎么搭才省心？忙碌的工作日如何练习情绪松弛？三十岁之后该重新建立怎样的阅读节奏？</p>
+          <ul class="checklist">
+            <li>内容团队由编辑、造型师、心理咨询师与职业规划师共同打磨选题</li>
+            <li>每周更新三篇深度长文与一组可执行的日常清单</li>
+            <li>坚持原创采编，尊重不同年龄、职业与生活阶段的女性选择</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80" alt="阅女阁内容团队书桌场景：笔记本、鲜花与咖啡，体现女性成长内容创作氛围" width="900" height="640" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature strip -->
+  <div class="feature-strip">
+    <div class="wrap feature-grid">
+      <div class="feature">
+        <div class="ico" aria-hidden="true">✎</div>
+        <h3>原创采编</h3>
+        <p>每篇专栏由编辑实地访谈与专业审稿后发布，避免空泛的鸡汤式表达。</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">◈</div>
+        <h3>系统方法</h3>
+        <p>从衣橱盘点、时间分配到情绪复盘，把抽象的成长拆成可以照做的小步骤。</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">♡</div>
+        <h3>温和陪伴</h3>
+        <p>阅女阁的读者社群每天互相打卡，用真实生活经验回应彼此的困惑。</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">❖</div>
+        <h3>长期主义</h3>
+        <p>不追逐短期热点，专注女性审美与内在力量十年维度的持续积累。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Columns / cards with filter -->
+  <section id="columns">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">COLUMNS</span>
+        <h2>精选专栏：可点击筛选的阅女阁内容库</h2>
+        <p>按主题筛选你感兴趣的方向，也可以直接输入关键词搜索。所有内容围绕女性成长与生活方式展开，点击卡片下方的按钮即可收藏或点赞。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="专栏主题筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="穿搭">穿搭美学</button>
+        <button class="chip" data-filter="护肤">护肤自护</button>
+        <button class="chip" data-filter="职场">职场进阶</button>
+        <button class="chip" data-filter="阅读">阅读审美</button>
+        <button class="chip" data-filter="情绪">情绪管理</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索专栏关键词…" aria-label="搜索专栏">
+        </div>
+      </div>
+
+      <div class="grid" id="cardGrid">
+
+        <article class="card" data-cat="穿搭" data-title="衣橱减法 胶囊衣橱 通勤穿搭">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80" alt="阅女阁穿搭美学专栏：整齐陈列的胶囊衣橱与通勤基础款单品" width="800" height="500" loading="lazy">
+            <span class="card-badge">穿搭美学</span>
+          </div>
+          <div class="card-body">
+            <h3>衣橱减法：做一个三十件的胶囊衣橱</h3>
+            <p>从一件白衬衫到一条垂感西裤，用有限的单品组合出通勤与周末的多种可能。阅女阁编辑拆解了配色、面料与版型三个维度，让早晨的选择变得轻松。</p>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false">♡ <span class="num">128</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <span>2026-11</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="护肤" data-title="屏障修复 秋冬护肤 敏感肌">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" alt="阅女阁护肤专栏：女性在梳妆台前使用保湿精华完成日常护肤步骤" width="800" height="500" loading="lazy">
+            <span class="card-badge">护肤自护</span>
+          </div>
+          <div class="card-body">
+            <h3>秋冬屏障修复：把护肤顺序做对一半</h3>
+            <p>干燥季节最怕用力过猛。本文梳理了清洁、补水、锁水与防护的优先级，并提供一份可打印的晨晚护清单，帮助敏感肌平稳度过换季期。</p>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false">♡ <span class="num">96</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <span>2026-11</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="职场" data-title="职场表达 汇报 女性领导力">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="阅女阁职场进阶专栏：女性在会议室中自信表达工作汇报" width="800" height="500" loading="lazy">
+            <span class="card-badge">职场进阶</span>
+          </div>
+          <div class="card-body">
+            <h3>汇报的艺术：把成果讲成一段故事</h3>
+            <p>在职场上，会做事也要会表达。阅女阁邀请职业规划师分享汇报结构：先给结论、再给证据、最后给下一步，让女性在关键场合更有底气。</p>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false">♡ <span class="num">154</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <span>2026-10</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="阅读" data-title="书单 女性作家 阅读审美">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" alt="阅女阁阅读专栏：书桌上摊开的书籍与书签，呈现安静阅读的审美氛围" width="800" height="500" loading="lazy">
+            <span class="card-badge">阅读审美</span>
+          </div>
+          <div class="card-body">
+            <h3>十二本女性作家书单：读她们，也读自己</h3>
+            <p>从散文到小说，从自传到随笔，这些作品记录了女性如何面对选择与孤独。阅女阁按阅读难度分级，并附上适合的阅读时段建议。</p>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false">♡ <span class="num">203</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <span>2026-10</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="情绪" data-title="情绪管理 松弛感 自我觉察">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80" alt="阅女阁情绪管理专栏：女性在户外草地闭目深呼吸，练习放松与情绪觉察" width="800" height="500" loading="lazy">
+            <span class="card-badge">情绪管理</span>
+          </div>
+          <div class="card-body">
+            <h3>松弛感练习：给情绪留一条缓冲带</h3>
+            <p>焦虑来临时，先别急着评价自己。阅女阁心理咨询师提供一套三分钟呼吸与情绪记录练习，让女性在高压日常里重新找回掌控感。</p>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false">♡ <span class="num">177</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <span>2026-09</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="穿搭" data-title="配饰 色彩搭配 日常造型">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="阅女阁穿搭专栏：女性佩戴简约配饰漫步城市街头，展示日常造型搭配" width="800" height="500" loading="lazy">
+            <span class="card-badge">穿搭美学</span>
+          </div>
+          <div class="card-body">
+            <h3>配饰点睛：三条丝巾完成一整月的造型变化</h3>
+            <p>预算有限也能穿出层次感。从颈部、发间到包袋，阅女阁带你用同一组配饰完成七种日常搭配，附有色彩呼应的小技巧。</p>
+            <div class="card-foot">
+              <button class="act like" aria-pressed="false">♡ <span class="num">88</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <span>2026-09</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有找到匹配的专栏内容，换个关键词试试看。</div>
+    </div>
+  </section>
+
+  <!-- Lifestyle split -->
+  <section id="lifestyle">
+    <div class="wrap">
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80" alt="阅女阁生活方式专题：女性在厨房准备健康早餐，体现自律而温柔的日常" width="900" height="640" loading="lazy">
+        </figure>
+        <div>
+          <span class="sec-tag">LIFESTYLE</span>
+          <h2>生活方式：把日子过成自己喜欢的样子</h2>
+          <p>生活方式不是精致摆拍，而是日复一日的小选择。阅女阁倡导"低负担的讲究"：健康但不苛刻的饮食，整洁但不死板的居住空间，规律但不紧绷的作息。</p>
+          <p>我们走访了多位不同城市的女性读者，记录她们如何在有限时间与预算里，为自己创造一点确定的舒适感。这些真实的经验，最终沉淀为阅女阁的日常提案。</p>
+          <ul class="checklist">
+            <li>一周一次的家庭食材规划，把健康餐变成常态</li>
+            <li>每天十五分钟的房间归位，让秩序替代反复整理</li>
+            <li>睡前一小时的无屏幕时段，为第二天留一份清醒</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reading & Growth -->
+  <section id="reading">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">READING &amp; GROWTH</span>
+        <h2>阅读与成长：阅女阁的三步成长路径</h2>
+        <p>阅女阁把成长拆成三个可以并行推进的阶段，不追求速度，只追求可持续。无论你正处于职业转折、生活调整还是审美重塑，都能在这里找到起点。</p>
+      </div>
+      <div class="cols">
+        <div class="col-card">
+          <div class="num">01</div>
+          <h3>先阅己：看见真实的自己</h3>
+          <p>用一份简短的自我盘点，梳理优势、兴趣与当下的能量状态。阅女阁建议每周固定十分钟记录，把模糊的感受写成可回看的文字，让自我认知有据可依。</p>
+        </div>
+        <div class="col-card">
+          <div class="num">02</div>
+          <h3>再阅历：用行动扩展边界</h3>
+          <p>从一次新的通勤路线、一门喜欢的课程，到一场独立的短途旅行。阅历的增长不依赖宏大决定，而是持续尝试新的场景，让生活的选项逐步变多。</p>
+        </div>
+        <div class="col-card">
+          <div class="num">03</div>
+          <h3>后阅世：从容地与外界相处</h3>
+          <p>建立稳定的沟通方式与边界感，学会表达需求，也学会温柔拒绝。阅女阁的专栏与社群，会在这条路上持续提供可参考的实践案例。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="growth">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="sec-tag">COMMUNITY</span>
+          <h2>加入阅女阁成长计划</h2>
+          <p>成长计划是阅女阁为读者准备的年度陪伴项目。加入后你会收到每周一封主题信、每月一份实践清单，以及一个友善的读者交流空间，让自我提升不再是孤立的事。</p>
+          <p>我们更看重可持续的一小步，而不是一时兴起的巨大改变。计划面向所有年龄与职业阶段的女性，内容会按你的节奏推送，随时可暂停。</p>
+          <div class="hero-btns" style="margin-top:1.5rem">
+            <button class="btn btn-primary" id="joinBtn">立即报名</button>
+            <button class="btn btn-ghost" id="copyBtn">复制分享链接</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80" alt="阅女阁成长计划：几位女性围坐交流学习心得，分享各自的成长经验" width="900" height="640" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>关于阅女阁的常见问题</h2>
+        <p>点击问题即可展开查看回答，如果你有更多疑问，欢迎通过页面底部的方式与我们联系。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>阅女阁主要面向哪些读者？</summary>
+          <p>阅女阁面向所有关注自我成长的女性读者，尤其适合陷入忙碌、希望为自己留出一部分成长时间的人。内容不区分年龄门槛，会尽量给出不同生活阶段的参考方案。</p>
+        </details>
+        <details class="faq">
+          <summary>阅女阁的内容需要付费吗？</summary>
+          <p>绘本专栏、生活方式与书单等基础内容全部免费开放。成长计划属于可选增值服务，包含每周主题信与月度实践清单，读者可按需加入，随时暂停。</p>
+        </details>
+        <details class="faq">
+          <summary>如何向阅女阁投稿或分享自己的故事？</summary>
+          <p>我们欢迎真实、有细节的经历分享。你可以通过读者邮箱提交选题，编辑会在一周内回复。被采用的来稿将由阅女阁编辑协助完善，并署上作者姓名。</p>
+        </details>
+        <details class="faq">
+          <summary>阅女阁会持续更新吗？</summary>
+          <p>是的。阅女阁保持每周三篇深度文章的更新节奏，节假日会推出特别专题。所有已发布内容都会长期保留，方便读者随时回看收藏夹中的文章。</p>
+        </details>
+        <details class="faq">
+          <summary>内容建议或问题反馈该去哪里提交？</summary>
+          <p>页面底部的读者服务菜单提供反馈入口。你可以描述具体问题或建议方向，我们会在每个工作日的固定时段集中处理，并在确认后更新相关内容。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>从今天开始，认真阅读自己也认真生活</h2>
+        <p>订阅阅女阁每周主题信，让穿搭、阅读、职场与情绪的实用建议，按时抵达你的收件箱。</p>
+        <button class="btn btn-primary" id="subBtn" style="background:#fff;color:#7b2d52">订阅阅女阁周报</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>阅女阁</h4>
+        <p>阅女阁专注女性成长与生活方式内容，以原创采编与真实陪伴，帮助更多女性建立稳定的审美、清醒的判断与从容的日常。</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#columns">精选专栏</a></li>
+          <li><a href="#lifestyle">生活方式</a></li>
+          <li><a href="#reading">阅读与成长</a></li>
+          <li><a href="#growth">成长计划</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>读者服务</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">关于阅女阁</a></li>
+          <li><a href="#growth">投稿与反馈</a></li>
+          <li><a href="#top">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系阅女阁</h4>
+        <ul>
+          <li>读者邮箱：hello@yuenvge.example</li>
+          <li>工作时间：周一至周五 10:00-18:00</li>
+          <li>内容合作：合作请备注目的与周期</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 阅女阁 · 女性成长与生活方式内容平台</span>
+      <span>内容更新至 2026年12月</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "阅女阁",
+  "url": "https://www.yuenvge.example/",
+  "description": "阅女阁是面向都市女性的成长与生活方式品牌，提供穿搭、护肤、阅读、职场与情绪管理精选内容。",
+  "sameAs": ["https://www.yuenvge.example/"],
+  "foundingDate": "2017"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "阅女阁",
+  "url": "https://www.yuenvge.example/",
+  "description": "阅女阁女性成长社区与生活方式内容平台，每周更新穿搭、阅读、职场与情绪管理专栏。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.yuenvge.example/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Mobile nav ---------- */
+  var burger = document.getElementById('burger');
+  var mainnav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mainnav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainnav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* ---------- Filter + search ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = card.getAttribute('data-title') + card.querySelector('h3').textContent + card.querySelector('p').textContent;
+      var matchCat = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = (kw === '') || (title.toLowerCase().indexOf(kw) !== -1);
+      var show = matchCat && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- Card actions: like / save ---------- */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      if(pressed){
+        numEl.textContent = n - 1;
+        btn.classList.remove('liked');
+        btn.setAttribute('aria-pressed','false');
+        btn.innerHTML = '♡ <span class="num">' + (n - 1) + '</span>';
+      }else{
+        numEl.textContent = n + 1;
+        btn.classList.add('liked');
+        btn.setAttribute('aria-pressed','true');
+        btn.innerHTML = '♥ <span class="num">' + (n + 1) + '</span>';
+      }
+    });
+  });
+
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        btn.classList.remove('saved');
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏夹');
+      }
+    });
+  });
+
+  /* ---------- Copy link ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享阅女阁');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制，欢迎分享阅女阁'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- Join / subscribe buttons ---------- */
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    showToast('报名成功，阅女阁将按周向你发送成长主题信');
+  });
+  document.getElementById('subBtn').addEventListener('click', function(){
+    showToast('订阅成功，期待在下一封阅女阁周报中见到你');
+  });
+
+  /* ---------- Back to top ---------- */
+  var backtop = document.getElementById('backtop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backtop.classList.add('show'); }
+    else { backtop.classList.remove('show'); }
+  });
+  backtop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+</body>
+</html>
